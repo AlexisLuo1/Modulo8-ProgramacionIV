@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="card">
+    <form action="{{ url_for('add_book') }}" method="post">
+      <div class="form-row">
+        <input name="title" placeholder="Título del libro" required>
+        <input name="author" placeholder="Autor">
+        <input name="email" placeholder="Correo del usuario (para confirmación)" required>
+        <button type="submit">Agregar libro</button>
+      </div>
+    </form>
+
+    <h3 class="muted">Libros</h3>
+    {% if books %}
+      <table>
+        <thead>
+          <tr><th>Título</th><th>Autor</th><th>Acción</th></tr>
+        </thead>
+        <tbody>
+          {% for book in books %}
+          <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author or '-' }}</td>
+            <td>
+              <form action="{{ url_for('delete_book', book_id=book.id) }}" method="post" style="display:inline">
+                <input name="email" placeholder="Correo para confirmar eliminación" style="width:260px"> 
+                <button type="submit">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="muted">No hay libros. Añade uno usando el formulario de arriba.</div>
+    {% endif %}
+  </div>
+{% endblock %}

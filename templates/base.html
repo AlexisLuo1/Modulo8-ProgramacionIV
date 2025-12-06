@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi Biblioteca — Personal</title>
+    <style>
+      :root{
+        --bg:#f4f7fb;      /* page background */
+        --card:#ffffff;    /* card / panel */
+        --accent:#0b6b83;  /* title / primary buttons */
+        --accent-2:#00bcd4;/* secondary accent */
+        --muted:#6b7280;   /* muted text */
+        --text:#0b2b3a;    /* main text color */
+        color-scheme:light
+      }
+
+      body{
+        font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+        background:linear-gradient(120deg,var(--bg) 0%, #e6edf3 100%);
+        color:var(--text);
+        margin:0;padding:2rem
+      }
+
+      .container{max-width:900px;margin:0 auto}
+      header{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}
+      h1{margin:0;font-size:1.6rem;color:var(--accent)}
+
+      /* Card / panel styling contrasts with light page background */
+      .card{
+        background:var(--card);
+        padding:1rem;border-radius:10px;
+        box-shadow:0 6px 20px rgba(16,24,40,0.08);
+        border:1px solid rgba(15,23,42,0.04)
+      }
+
+
+      /* Form inputs: layout and oval style */
+      .form-row{display:flex;gap:0.5rem;align-items:center}
+
+      input,button{
+        padding:0.6rem 0.9rem;border-radius:999px;border:1px solid #d1d5db;background:#fff;color:var(--text)
+      }
+
+      /* make placeholders readable */
+      input::placeholder{color:#9aa3ad}
+
+      /* Primary action button: keep pill shape and stronger accent */
+      button{
+        background:linear-gradient(90deg,var(--accent),var(--accent-2));
+        color:#fff;cursor:pointer;border:none;font-weight:600;padding:0.6rem 1rem;border-radius:999px
+      }
+
+      button:hover{opacity:0.95}
+
+      table{width:100%;border-collapse:collapse;margin-top:1rem}
+      th,td{padding:0.6rem;text-align:left;border-bottom:1px dashed rgba(15,23,42,0.06)}
+
+      .muted{color:var(--muted);font-size:0.9rem}
+
+      .flash{padding:0.5rem;margin-bottom:0.5rem;border-radius:6px}
+      .success{background:#ffffff;color:#064e3b;border:2px solid #bbf7d0}
+      .danger{background:#ffffff;color:#7f1d1d;border:2px solid #fecaca}
+      .warning{background:#ffffff;color:#92400e;border:2px solid #fde68a}
+      .form-row input[name="email"]{min-width:250px;flex:0 0 200px}
+      form input[name="email"]{border-radius:850px}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>📚 Mi Biblioteca</h1>
+        <div class="muted">Envíos de correo asíncronos con Celery + KeyDB</div>
+      </header>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="flash {{cat}}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>
